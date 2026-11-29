@@ -1,0 +1,25 @@
+{
+ "version": "f995464",
+ "published": "2026-11-29T21:43:23+00:00",
+ "duration_s": 398.2,
+ "encodes": [
+  {
+   "label": "720p",
+   "src": "society-ep01-720p.mp4",
+   "w": 1280,
+   "h": 720,
+   "mb": 83.1,
+   "kbps": 1669,
+   "type": "video/mp4; codecs=\"avc1.64001f,mp4a.40.2\""
+  },
+  {
+   "label": "432p",
+   "src": "society-ep01-432p.mp4",
+   "w": 768,
+   "h": 432,
+   "mb": 34.7,
+   "kbps": 697,
+   "type": "video/mp4; codecs=\"avc1.64001e,mp4a.40.2\""
+  }
+ ]
+}

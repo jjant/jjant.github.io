@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industrial Society and Its Future, explained · Part 1: Introduction</title>
+<meta name="description" content="Part 1 of a documentary series that reads the 1995 essay paragraph by paragraph and examines it critically.">
+<meta property="og:title" content="Industrial Society and Its Future, explained · Part 1">
+<meta property="og:image" content="poster.jpg">
+<style>
+  body { margin: 0; background: #111417; color: #e8eaed; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1600px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+  p { margin: 4px 0; color: #b5bcc4; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 16px; background: #000;
+          border-radius: 6px; }
+  a { color: #9cc7ff; }
+  .q { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .q button { font: inherit; font-size: 14px; color: #e8eaed; background: #23282e; border: 1px solid #3a414a;
+               border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+  .q button[aria-pressed="true"] { background: #e8eaed; color: #111417; border-color: #e8eaed; }
+  .q span { font-size: 14px; color: #8e969f; margin-left: 6px; }
+  .dl { font-size: 14px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Industrial Society and Its Future, explained · Part 1: Introduction</h1>
+  <p>A documentary series that reads the 1995 essay paragraph by paragraph and examines it critically.
+     This part covers paragraphs 1–5. The series does not endorse its author or his violence.</p>
+  <p>Version <code>f995464</code> · published <time datetime="2026-11-29T21:43:23+00:00">29 November 2026</time> · 6:38</p>
+  <video controls playsinline preload="metadata" poster="poster.jpg" src="society-ep01-720p.mp4"></video>
+  <div class="q" id="q"><button data-q="auto" aria-pressed="true">Auto</button></div>
+  <p class="dl">Download: <a href="society-ep01-720p.mp4" download>720p MP4 (83 MB)</a> · <a href="society-ep01-432p.mp4" download>432p MP4 (35 MB)</a></p>
+</main>
+<script>
+const Q = [{"label": "720p", "src": "society-ep01-720p.mp4", "w": 1280, "h": 720, "mb": 83.1, "kbps": 1669, "type": "video/mp4; codecs=\"avc1.64001f,mp4a.40.2\""}, {"label": "432p", "src": "society-ep01-432p.mp4", "w": 768, "h": 432, "mb": 34.7, "kbps": 697, "type": "video/mp4; codecs=\"avc1.64001e,mp4a.40.2\""}];
+const v = document.querySelector('video'), bar = document.getElementById('q');
+const info = document.createElement('span');
+const avail = Q.filter(q => v.canPlayType(q.type));
+let mode = 'auto', current = null, floor = 0;
+// the smallest rendition at least ~90% as wide as the player's pixels (or the screen in full screen)
+function want() {
+  const full = document.fullscreenElement || document.webkitFullscreenElement;
+  const px = (full ? screen.width : v.clientWidth) * (window.devicePixelRatio || 1);
+  let i = avail.length - 1;
+  while (i > 0 && avail[i].w < px * 0.9) i--;
+  const down = navigator.connection && navigator.connection.downlink;   // Mbit/s (Chrome)
+  while (down && i < avail.length - 1 && avail[i].kbps * 1.3 > down * 1000) i++;
+  return avail[Math.min(avail.length - 1, i + floor)];
+}
+function show(q) {
+  if (!q || current === q) return;
+  const t = v.currentTime, playing = !v.paused;
+  current = q;
+  if (t || playing) v.addEventListener('loadedmetadata', () => { v.currentTime = t; if (playing) v.play(); }, {once: true});
+  v.src = q.src;
+  info.textContent = q.label + ' · H.264';
+}
+for (const q of avail) {
+  const b = document.createElement('button');
+  b.textContent = q.label; b.dataset.q = q.label;
+  bar.appendChild(b);
+}
+bar.appendChild(info);
+bar.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mode = b.dataset.q;
+  for (const x of bar.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x.dataset.q === mode));
+  show(mode === 'auto' ? want() : avail.find(q => q.label === mode));
+});
+const auto = () => { if (mode === 'auto') show(want()); };
+// «Auto» steps down a rendition if playback keeps stalling
+let stalls = [];
+v.addEventListener('waiting', () => {
+  if (mode !== 'auto' || v.currentTime < 1) return;
+  const now = Date.now();
+  stalls = stalls.filter(x => now - x < 20000).concat(now);
+  if (stalls.length >= 2 && floor < avail.length - 1) { floor++; stalls = []; auto(); }
+});
+document.addEventListener('fullscreenchange', auto);
+v.addEventListener('webkitbeginfullscreen', auto);
+window.addEventListener('resize', () => { clearTimeout(window._rq); window._rq = setTimeout(auto, 400); });
+auto();
+</script>
+</body>
+</html>
