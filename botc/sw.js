@@ -2,7 +2,7 @@
 // page with no game going takes it: see site.js.
 "use strict";
 
-const hash = "6e0c11d7758f79ee63c6db561f35e8db8294a932eb593f4ad67800061bd67618";
+const hash = "16bcf14f12cf4879fe6a69c6e5cc7eac85d7773a5699f2d9ec52156db31688f5";
 const others = ["manifest.webmanifest"];
 const kept = caches.open("grimoire");
 
