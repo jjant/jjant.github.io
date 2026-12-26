@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" translate="no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cgpW92IS1Ng66zMHlT0eyesSTn5hs6uNYaIT06sMPqc='; style-src 'sha256-BLfZmzpOEp1TI7ci1AQ5UlAfnxPSN5YOIX0Nya1YEJU='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d1428">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPCEtLSBUaGUgY2xvY2sgb24gdGhlIGljb24ncyB0b3dlciwgYmVmb3JlIGl0cyByZWQgbW9vbjogYXQgMTYgcGl4ZWxzIHRoZXJlJ3Mgcm9vbSBmb3Igbm8gbW9yZS4gLS0+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTUuNSIgZmlsbD0iI2I4MjAyYyIvPgogIDxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjExIiBmaWxsPSIjZmJlOWJiIi8+CiAgPHBhdGggZD0iTTE2IDE2LjVWNy41TTE2IDE2LjVMMTAuNSAxMS41IiBzdHJva2U9IiMyYTE0MjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+Cjwvc3ZnPgo=">
+<title>Get Grimoire</title>
+<meta name="description" content="Grimoire for Windows, Mac and Linux, and how to have it on a phone. For the storyteller of a game of Blood on the Clocktower, in person. Fan-made and free.">
+<style>
+  * { box-sizing: border-box; }
+  html { background: #0a070f; color: #f3e6cb; font: 100%/1.55 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; background: linear-gradient(#1d1428, #0a070f 60rem); }
+  header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 max(min(1.25rem, 5vw), env(safe-area-inset-right)) 0 max(min(1.25rem, 5vw), env(safe-area-inset-left)); }
+  header { padding-top: 1.25rem; text-align: center; }
+  header img { display: block; width: 6rem; height: 6rem; margin: 1rem auto 0; border-radius: 22%; }
+  h1 { margin: 0.75rem 0 0; font: 600 2.4rem/1.2 Georgia, "Times New Roman", serif; }
+  h2 { margin: 0 0 0.5rem; font-size: 1.5rem; line-height: 1.3; }
+  h3 { margin: 1.5rem 0 0.25rem; font-size: 1.05rem; color: #e3b962; }
+  p, ul, ol { margin: 0.5rem 0; }
+  ol, ul { padding-left: 1.4rem; }
+  li { margin: 0.35rem 0; }
+  a { color: #e3b962; text-underline-offset: 0.2em; }
+  a:focus-visible, pre:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+  .low { color: #bcadc9; }
+  .back { display: flex; align-items: center; min-height: 2.75rem; width: max-content; max-width: 100%; }
+  nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.25rem 0; padding: 0; list-style: none; }
+  nav li { margin: 0; }
+  nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid #54426a; border-radius: 1.4rem; background: #1c1427; color: #f3e6cb; text-decoration: none; }
+  nav a:hover { border-color: #e3b962; }
+  section { margin: 1.25rem 0; padding: min(1.25rem, 5vw); border: 1px solid #54426a; border-radius: 1.1rem; background: #1c1427; }
+  section.yours { border-color: #e3b962; }
+  .tag { margin: 0 0 0.25rem; color: #e3b962; font-weight: 600; }
+  .files { padding: 0; list-style: none; }
+  .files li { margin: 1rem 0; }
+  .get { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.4rem min(1.4rem, 5vw); border-radius: 0.8rem; background: linear-gradient(#e3b962, #c9983f); color: #1a1208; font-weight: 700; text-decoration: none; }
+  .get:hover { background: #f0cc7f; }
+  .files p { margin: 0.35rem 0 0; font-size: 0.95rem; }
+  h1, h2, h3, p, li { overflow-wrap: break-word; }
+  code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  pre { margin: 0.5rem 0; padding: 0.75rem 1rem; overflow-x: auto; border-radius: 0.6rem; background: #0a070f; }
+  footer { padding-top: 0.5rem; padding-bottom: 3rem; }
+  @media (forced-colors: active) { .get { border: 2px solid; } }
+  @media (prefers-contrast: more) { section, nav a { border-color: #f3e6cb; } .low { color: #f3e6cb; } }
+</style>
+<header>
+  <a class="back" href="../">Back to Grimoire on the web</a>
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJza3kiIGN4PSI1MTIiIGN5PSI0MDAiIHI9Ijc2MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTIzNTAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiMyNDE0MzMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGQwODE1Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJtb29uIiBjeD0iNDQwIiBjeT0iMzAwIiByPSI0MzAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTI0NzNjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNiMDFkMjgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQwYzFjIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJmYWNlIiBjeD0iNTEyIiBjeT0iNTEwIiByPSIxMzAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmMWM2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjciIHN0b3AtY29sb3I9IiNlYWM5ODgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzA5MTRhIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzdG9uZSIgeDE9IjM0MiIgeDI9IjY4MiIgeTE9IjAiIHkyPSIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJiMWEzYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4zIiBzdG9wLWNvbG9yPSIjMTUwYzIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBiMDYxMiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMjQiIGhlaWdodD0iMTAyNCIgZmlsbD0idXJsKCNza3kpIi8+CiAgPGNpcmNsZSBjeD0iNTEyIiBjeT0iNDMwIiByPSIzNTIiIGZpbGw9IiNjMzIyMmMiIG9wYWNpdHk9Ii4xNiIvPgogIDxjaXJjbGUgY3g9IjUxMiIgY3k9IjQzMCIgcj0iMzEyIiBmaWxsPSJ1cmwoI21vb24pIi8+CiAgPGcgZmlsbD0iIzdhMGYxZiIgb3BhY2l0eT0iLjM4Ij4KICAgIDxjaXJjbGUgY3g9IjMxOCIgY3k9IjM4MCIgcj0iNDYiLz48Y2lyY2xlIGN4PSIzNjAiIGN5PSI1NjAiIHI9IjMwIi8+PGNpcmNsZSBjeD0iNjkwIiBjeT0iMjkwIiByPSIzOCIvPgogICAgPGNpcmNsZSBjeD0iNzM2IiBjeT0iNDgwIiByPSI1NCIvPjxjaXJjbGUgY3g9IjQwNSIgY3k9IjIzNiIgcj0iMjQiLz4KICA8L2c+CiAgPCEtLSBUaGUgdG93ZXIgLS0+CiAgPGcgZmlsbD0idXJsKCNzdG9uZSkiPgogICAgPHBhdGggZD0iTTUxMiA0NCBMNTI1IDE0MCBMNjIyIDM1MiBINDAyIEw0OTkgMTQwIFoiLz4KICAgIDxwYXRoIGQ9Ik0zNjIgMzkyIFYyOTAgTDM3NiAyMTQgTDM5MCAyOTAgVjM5MiBaIE02MzQgMzkyIFYyOTAgTDY0OCAyMTQgTDY2MiAyOTAgVjM5MiBaIi8+CiAgICA8cGF0aCBkPSJNMzUwIDM0NiBINjc0IFYzODIgSDY1OCBWNjQ2IEg2ODAgVjY4MiBINjYyIEw2ODIgMTAyNCBIMzQyIEwzNjIgNjgyIEgzNDQgVjY0NiBIMzY2IFYzODIgSDM1MCBaIi8+CiAgPC9nPgogIDwhLS0gVGhlIHRvd24gYXQgaXRzIGZvb3QgLS0+CiAgPGcgZmlsbD0iIzEyMGExYyI+CiAgICA8cGF0aCBkPSJNMCAxMDI0IFY4NDIgTDY0IDc3NCBMMTI4IDg0MiBWODA2IEgxNTAgVjc2MCBIMTc0IFY4MDYgTDIzNiA3NDQgTDMxMCA4MjIgVjc5MCBMMzUyIDczNiBMNDAwIDgwMCBWMTAyNCBaIi8+CiAgICA8cGF0aCBkPSJNMTAyNCAxMDI0IFY4MjYgTDk1MCA3NTIgTDg4NCA4MjIgVjc3OCBIODYyIFY4MzggTDgwNiA3ODAgTDc0MiA4NDYgVjc3MiBMNzAwIDcwMCBMNjU4IDc3MiBWMTAyNCBaIi8+CiAgPC9nPgogIDwhLS0gVGhlIGNsb2NrLCBhIGZldyBtaW51dGVzIHRvIG1pZG5pZ2h0IC0tPgogIDxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMCIgcj0iMTMyIiBmaWxsPSIjMGIwNjEyIi8+CiAgPGNpcmNsZSBjeD0iNTEyIiBjeT0iNTEwIiByPSIxMjQiIGZpbGw9IiNhMzE4MmEiLz4KICA8Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTAiIHI9IjExNCIgZmlsbD0idXJsKCNmYWNlKSIvPgogIDxnIHN0cm9rZT0iIzJhMTQyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj4KICAgIDxwYXRoIGQ9Ik01MTIgNDEyIFY0MzIgTTUxMiA1ODggVjYwOCBNNDE0IDUxMCBINDM0IE01OTAgNTEwIEg2MTAiIHN0cm9rZS13aWR0aD0iMTIiLz4KICAgIDxwYXRoIGQ9Ik01MTIgNTEwIEw0NzQgNDU2IiBzdHJva2Utd2lkdGg9IjIwIi8+CiAgICA8cGF0aCBkPSJNNTEyIDUxMCBMNDk0IDQyNCIgc3Ryb2tlLXdpZHRoPSIxMiIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTAiIHI9IjE1IiBmaWxsPSIjYTMxODJhIi8+CiAgPCEtLSBMaXQgd2luZG93cyAtLT4KICA8ZyBmaWxsPSIjZWFjMDdhIj4KICAgIDxwYXRoIGQ9Ik00OTAgODA2IFY3NDIgUTQ5MCA3MTIgNTEyIDY5NCBRNTM0IDcxMiA1MzQgNzQyIFY4MDYgWiIvPgogICAgPHBhdGggZD0iTTUwMCAzMTYgVjI3NiBRNTAwIDI2MCA1MTIgMjQ4IFE1MjQgMjYwIDUyNCAyNzYgVjMxNiBaIi8+CiAgICA8cGF0aCBkPSJNMjIyIDg0NiBWODE2IFEyMjIgODA2IDIzMiA3OTggUTI0MiA4MDYgMjQyIDgxNiBWODQ2IFogTTgwNiA4NzIgVjg0MiBRODA2IDgzMiA4MTYgODI0IFE4MjYgODMyIDgyNiA4NDIgVjg3MiBaIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik01MTIgNzAwIFY4MDYgTTQ5MCA3NTggSDUzNCIgc3Ryb2tlPSIjMGIwNjEyIiBzdHJva2Utd2lkdGg9IjciLz4KPC9zdmc+Cg==" alt="">
+  <h1>Get Grimoire</h1>
+  <p>For the storyteller of a game of Blood on the Clocktower, in person. It works with no network.</p>
+  <p class="low">Fan-made and free. It isn't official: The Pandemonium Institute neither made it nor stands behind it.</p>
+  <nav aria-label="Systems">
+    <ul>
+      <li><a href="#windows">Windows</a></li>
+      <li><a href="#mac">Mac</a></li>
+      <li><a href="#linux">Linux</a></li>
+      <li><a href="#iphone">iPhone and iPad</a></li>
+      <li><a href="#android">Android</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <p>Version 0.9.0. <strong>None of these is signed</strong>: no company has checked who made them, and your system will say so. Below is what it says and what to do. If you'd rather not, <a href="../">the one on the web</a> is the same app and installs nothing.</p>
+
+  <section id="windows" aria-labelledby="windows-name">
+    <h2 id="windows-name">Windows</h2>
+    <p>Windows 10 and 11. The same file is for every PC, x86_64 or ARM.</p>
+    <ul class="files">
+      <li><a class="get" href="Grimoire-0.9.0-setup.exe" download>Download for Windows</a>
+        <p class="low">Grimoire-0.9.0-setup.exe, 6.7 MB, version 0.9.0</p>
+        <p class="low">SHA-256 <code>a2e9855ecc04c6866759257ee056a48af53e6002810e3f1e9a38160b0a389e13</code></p></li>
+    </ul>
+    <h3>To install it</h3>
+    <ol>
+      <li>Open what you downloaded. If the browser holds it back because few people download it, choose to keep it.</li>
+      <li>Windows says that it protected your PC, since it doesn't know who made this. Press <b>More info</b>, and then <b>Run anyway</b>.</li>
+      <li>Press <b>Install</b>. It's only for you, and asks for no administrator. Grimoire is then in the Start menu.</li>
+    </ol>
+    <p>If there's no "Run anyway", Smart App Control or whoever runs the PC doesn't allow it. Don't turn anything off for this: use the one on the web.</p>
+    <h3>To uninstall it</h3>
+    <p>Settings, Apps, Installed apps, Grimoire, Uninstall. It asks about your saved game, which stays unless you say otherwise.</p>
+  </section>
+
+  <section id="mac" aria-labelledby="mac-name">
+    <h2 id="mac-name">Mac</h2>
+    <p>macOS 14 or later. The same file is for every Mac, with Apple's processor or Intel's.</p>
+    <ul class="files">
+      <li><a class="get" href="Grimoire-0.9.0.dmg" download>Download for Mac</a>
+        <p class="low">Grimoire-0.9.0.dmg, 9.2 MB, version 0.9.0</p>
+        <p class="low">SHA-256 <code>4ccc87274505cee69674389046481b3cb49404a679b87f0a6f7fdf7d7e00f329</code></p></li>
+    </ul>
+    <h3>To install it</h3>
+    <ol>
+      <li>Open what you downloaded, and drag Grimoire to Applications. Open it from there: macOS says that it can't check it. Press <b>Done</b>.</li>
+      <li>Within the hour, open <b>System Settings</b>, <b>Privacy &amp; Security</b>, and go down to Security. Beside Grimoire, press <b>Open Anyway</b>.</li>
+      <li>Say yes once more, with your password if it asks. From then on it opens like any other.</li>
+    </ol>
+    <p>This is also how bad software gets into Macs, so do it only if you trust where you got it, and <a href="#check">check the file</a> first. <a href="https://support.apple.com/en-us/102445" rel="noreferrer">Apple says more about it</a>. A company's or a school's Mac may not allow it: use the one on the web.</p>
+    <h3>To uninstall it</h3>
+    <p>Drag it from Applications to the Bin. Your saved game stays, in <code>~/Library/Application Support/Grimoire for Mac</code>.</p>
+  </section>
+
+  <section id="linux" aria-labelledby="linux-name">
+    <h2 id="linux-name">Linux</h2>
+    <p>Nearly every PC is x86_64. A Raspberry Pi or another with ARM is aarch64. <code>uname -m</code> says which. The commands are for the folder it was downloaded to.</p>
+    <h3>Debian, Ubuntu, Mint</h3>
+    <ul class="files">
+      <li data-cpu="x86_64"><a class="get" href="grimoire_0.9.0-1_amd64.deb" download>Download the .deb for x86_64</a>
+        <p class="low">grimoire_0.9.0-1_amd64.deb, 3.6 MB, version 0.9.0</p>
+        <p class="low">SHA-256 <code>83b80bd845a678417e087eec4f3f1e40cac76c4eb47903cb353e318514ffaa25</code></p></li>
+      <li data-cpu="aarch64"><a class="get" href="grimoire_0.9.0-1_arm64.deb" download>Download the .deb for ARM</a>
+        <p class="low">grimoire_0.9.0-1_arm64.deb, 3.6 MB, version 0.9.0</p>
+        <p class="low">SHA-256 <code>1257d9dd2ec4c5e66a7257c543936450c2a5a7e16d2af9842da9f4961fa7990c</code></p></li>
+    </ul>
+    <pre tabindex="0" role="region" aria-label="Commands for Debian, Ubuntu and Mint"><code>cd ~/Downloads
+sudo apt install ./grimoire_0.9.0-1_*.deb</code></pre>
+    <p>To uninstall it: <code>sudo apt remove grimoire</code></p>
+    <h3>Fedora</h3>
+    <ul class="files">
+      <li data-cpu="x86_64"><a class="get" href="grimoire-0.9.0-1.x86_64.rpm" download>Download the .rpm for x86_64</a>
+        <p class="low">grimoire-0.9.0-1.x86_64.rpm, 3.6 MB, version 0.9.0</p>
+        <p class="low">SHA-256 <code>8a2e967d9b64092f4d4a298edccd1f308de48ef0bd727527adc380ba11880691</code></p></li>
+      <li data-cpu="aarch64"><a class="get" href="grimoire-0.9.0-1.aarch64.rpm" download>Download the .rpm for ARM</a>
+        <p class="low">grimoire-0.9.0-1.aarch64.rpm, 3.6 MB, version 0.9.0</p>
+        <p class="low">SHA-256 <code>732869490d752b73e5965fc098122a3d22376e81a7d5d0b37e6b5b47d8503905</code></p></li>
+    </ul>
+    <pre tabindex="0" role="region" aria-label="Commands for Fedora"><code>cd ~/Downloads
+sudo dnf install ./grimoire-0.9.0-1.*.rpm</code></pre>
+    <p>It may warn that a signature wasn't checked: there's none.</p>
+    <p>To uninstall it: <code>sudo dnf remove grimoire</code></p>
+    <h3>Any other Linux</h3>
+    <ul class="files">
+      <li data-cpu="x86_64"><a class="get" href="grimoire-0.9.0-linux-x86_64.tar.gz" download>Download the .tar.gz for x86_64</a>
+        <p class="low">grimoire-0.9.0-linux-x86_64.tar.gz, 4.1 MB, version 0.9.0</p>
+        <p class="low">SHA-256 <code>af2cd5184034371b99833f6d3285d85e19dc7e41b2079fad7a0389e7121da9dd</code></p></li>
+      <li data-cpu="aarch64"><a class="get" href="grimoire-0.9.0-linux-aarch64.tar.gz" download>Download the .tar.gz for ARM</a>
+        <p class="low">grimoire-0.9.0-linux-aarch64.tar.gz, 4.0 MB, version 0.9.0</p>
+        <p class="low">SHA-256 <code>72a58afd18a99e43c303eb71c5101178b7035da2699bef3d110f86fa05357cbf</code></p></li>
+    </ul>
+    <pre tabindex="0" role="region" aria-label="Commands for any other Linux"><code>cd ~/Downloads
+tar xf grimoire-0.9.0-linux-*.tar.gz
+cd grimoire-0.9.0-linux-*/
+./install.sh</code></pre>
+    <p>It's installed only for you, with no <code>sudo</code>.</p>
+    <p>To uninstall it: <code>~/.local/lib/grimoire/uninstall.sh</code></p>
+    <p>Linux asks nothing about who made it, so <a href="#check">check the file</a>. Uninstalling leaves your saved game in <code>~/.local/share/grimoire</code>.</p>
+  </section>
+
+  <section id="iphone" aria-labelledby="iphone-name">
+    <h2 id="iphone-name">iPhone and iPad</h2>
+    <p>There's no installer. The one on the web can be on your home screen, where it fills the screen and works with no network.</p>
+    <ol>
+      <li>Open <a href="../">Grimoire on the web</a> in Safari.</li>
+      <li>Press <b>Share</b>, the square with an arrow. In newer ones it's behind the three dots.</li>
+      <li>Press <b>Add to Home Screen</b>, and then <b>Add</b>.</li>
+    </ol>
+    <p>It keeps its own game: one begun in Safari stays in Safari. Taking it off the home screen deletes its game.</p>
+  </section>
+
+  <section id="android" aria-labelledby="android-name">
+    <h2 id="android-name">Android</h2>
+    <p>There's no installer yet. The one on the web can be on your home screen, and works with no network.</p>
+    <ol>
+      <li>Open <a href="../">Grimoire on the web</a> in Chrome.</li>
+      <li>Press the three dots, and then <b>Add to Home screen</b>.</li>
+      <li>Press <b>Install</b>.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="game-name">
+    <h2 id="game-name">Your saved game</h2>
+    <ul>
+      <li>Each one keeps its own, on that device. The one you have on the web doesn't come with you.</li>
+      <li>None of them looks for new versions. When there's one it's here, and you install it over the old one.</li>
+      <li>Finish the game you're in before you do: a new version may not be able to read it.</li>
+    </ul>
+  </section>
+
+  <section id="check" aria-labelledby="check-name">
+    <h2 id="check-name">To check a file</h2>
+    <p>Its SHA-256 has to be the one that's written here beside it. This says what yours is:</p>
+    <ul>
+      <li>Windows, in PowerShell: <code>Get-FileHash Grimoire-0.9.0-setup.exe</code></li>
+      <li>Mac, in Terminal: <code>shasum -a 256 Grimoire-0.9.0.dmg</code></li>
+      <li>Linux: <code>sha256sum</code> and the file's name. Or, with <a href="SHA256SUMS" download>all the sums</a> beside it, <code>sha256sum -c --ignore-missing SHA256SUMS</code></li>
+    </ul>
+    <p>That tells you that it arrived whole. It can't tell you who made it, since the sums come from the same place.</p>
+  </section>
+</main>
+<footer>
+  <p class="low">Fan-made, not by The Pandemonium Institute, whose characters, words and art these are. Free, and not sold by anybody. <a href="https://bloodontheclocktower.com/" rel="noreferrer">The real game is here</a>.</p>
+</footer>
+<script>
+"use strict";
+// Theirs goes first, if the browser says what it is. With no script they're all there just the same.
+{
+  const { userAgent: agent, maxTouchPoints: fingers, userAgentData: more } = navigator;
+  const system = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && fingers > 1) ? "iphone"
+    : /Android/.test(agent) ? "android" : /Windows/.test(agent) ? "windows"
+    : /Macintosh/.test(agent) ? "mac" : /Linux/.test(agent) ? "linux" : "";
+  const tell = (text, kind) => Object.assign(document.createElement(kind), { className: "tag", textContent: text });
+  const section = document.getElementById(system);
+  if (section) {
+    section.classList.add("yours");
+    section.prepend(tell("It looks like this is yours", "p"));
+    document.querySelector("main > section").before(section);
+  }
+  // The files for their processor go first. Which Linux it is nobody says.
+  const put_first = arm => {
+    const cpu = arm ? "aarch64" : "x86_64";
+    for (const file of document.querySelectorAll(`#linux [data-cpu="${cpu}"]`)) {
+      file.parentNode.prepend(file);
+      file.querySelector("p").prepend(tell("It looks like yours. ", "span"));
+    }
+  };
+  const by_agent = () => { if (/aarch64|arm64|x86_64/.test(agent)) put_first(!/x86_64/.test(agent)); };
+  if (system === "linux") {
+    // Chrome says x86_64 of every Linux, unless it's asked.
+    if (!more?.getHighEntropyValues) by_agent();
+    else more.getHighEntropyValues(["architecture"]).then(it => {
+      if (it.architecture === "arm" || it.architecture === "x86") put_first(it.architecture === "arm"); else by_agent();
+    }).catch(by_agent);
+  }
+}
+</script>
+</html>

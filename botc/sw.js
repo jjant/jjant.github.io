@@ -2,7 +2,7 @@
 // page with no game going takes it: see site.js.
 "use strict";
 
-const hash = "1c88353804c88fbe631ede1f64ff7ee6e33938849bc745033fdc1f3428d0b90f";
+const hash = "7711edbb7eef6775da7f8ebc3db4a8ab24b3dff329b25efc8551707173088a78";
 const others = ["manifest.webmanifest"];
 const kept = caches.open("grimoire");
 
@@ -32,6 +32,8 @@ async function take() {
 
 oninstall = event => event.waitUntil(take());
 onactivate = event => event.waitUntil(clients.claim());
+/// Only the page itself and what's beside it. The rest is the browser's own business, and so is all of
+/// download/: those are large, and an old one would be worse than none.
 onfetch = event => {
   const { request } = event, { origin, pathname } = new URL(request.url), at = origin + pathname;
   if (request.method !== "GET" || !at.startsWith(registration.scope)) return;
