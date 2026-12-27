@@ -2,228 +2,359 @@
 <html lang="en" translate="no">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cgpW92IS1Ng66zMHlT0eyesSTn5hs6uNYaIT06sMPqc='; style-src 'sha256-YoP7I2Oyz0o1Ye2O/DU2y6Zzw8FzpLWpClBsHGWshZ8='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MnZJ7k2Wa5YQiIc0h/CRAqW3ryrEeVGY0FNgo8qVSNI='; style-src 'sha256-9Titg7/ISiKpAbTV143Mf23Yp+6Lh+jkpHAXBdDfyjw='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1d1428">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPCEtLSBUaGUgY2xvY2sgb24gdGhlIGljb24ncyB0b3dlciwgYmVmb3JlIGl0cyByZWQgbW9vbjogYXQgMTYgcGl4ZWxzIHRoZXJlJ3Mgcm9vbSBmb3Igbm8gbW9yZS4gLS0+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTUuNSIgZmlsbD0iI2I4MjAyYyIvPgogIDxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjExIiBmaWxsPSIjZmJlOWJiIi8+CiAgPHBhdGggZD0iTTE2IDE2LjVWNy41TTE2IDE2LjVMMTAuNSAxMS41IiBzdHJva2U9IiMyYTE0MjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+Cjwvc3ZnPgo=">
 <title>Get Grimoire</title>
-<meta name="description" content="Grimoire for Windows, Mac and Linux, and how to have it on a phone. For the storyteller of a game of Blood on the Clocktower, in person. Fan-made and free.">
+<meta name="description" content="Grimoire for Mac, Windows, Linux and phones. For the storyteller of a game of Blood on the Clocktower, in person. Fan-made and free.">
 <style>
-  * { box-sizing: border-box; }
-  html { background: #0a070f; color: #f3e6cb; font: 100%/1.55 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; min-height: 100vh; background: linear-gradient(#1d1428, #0a070f 60rem); }
-  header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 max(min(1.25rem, 5vw), env(safe-area-inset-right)) 0 max(min(1.25rem, 5vw), env(safe-area-inset-left)); }
-  header { padding-top: 1.25rem; text-align: center; }
-  header img { display: block; width: 6rem; height: 6rem; margin: 1rem auto 0; border-radius: 22%; }
-  h1 { margin: 0.75rem 0 0; font: 600 2.4rem/1.2 Georgia, "Times New Roman", serif; }
-  h2 { margin: 0 0 0.5rem; font-size: 1.5rem; line-height: 1.3; }
-  h3 { margin: 1.5rem 0 0.25rem; font-size: 1.05rem; color: #e3b962; }
-  p, ul, ol { margin: 0.5rem 0; }
-  ol, ul { padding-left: 1.4rem; }
-  li { margin: 0.35rem 0; }
-  a { color: #e3b962; text-underline-offset: 0.2em; }
-  a:focus-visible, pre:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
-  .low { color: #bcadc9; }
-  .back { display: flex; align-items: center; min-height: 2.75rem; width: max-content; max-width: 100%; }
-  nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.25rem 0; padding: 0; list-style: none; }
-  nav li { margin: 0; }
-  nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid #54426a; border-radius: 1.4rem; background: #1c1427; color: #f3e6cb; text-decoration: none; }
-  nav a:hover { border-color: #e3b962; }
-  section { margin: 1.25rem 0; padding: min(1.25rem, 5vw); border: 1px solid #54426a; border-radius: 1.1rem; background: #1c1427; }
-  section.yours { border-color: #e3b962; }
-  .tag { margin: 0 0 0.25rem; color: #e3b962; font-weight: 600; }
-  .files { padding: 0; list-style: none; }
-  .files li { margin: 1rem 0; }
-  .get { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.4rem min(1.4rem, 5vw); border-radius: 0.8rem; background: linear-gradient(#e3b962, #c9983f); color: #1a1208; font-weight: 700; text-decoration: none; }
-  .get:hover { background: #f0cc7f; }
-  .files p { margin: 0.35rem 0 0; font-size: 0.95rem; }
-  h1, h2, h3, p, li { overflow-wrap: break-word; }
-  .window { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0.75rem 0; }
-  code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
-  pre { margin: 0.5rem 0; padding: 0.75rem 1rem; overflow-x: auto; border-radius: 0.6rem; background: #0a070f; }
-  footer { padding-top: 0.5rem; padding-bottom: 3rem; }
-  @media (forced-colors: active) { .get { border: 2px solid; } }
-  @media (prefers-contrast: more) { section, nav a { border-color: #f3e6cb; } .low { color: #f3e6cb; } }
+  @font-face { font-family: title; src: url(data:font/woff2;base64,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) format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #0a070f; color: #f3e6cb; font: 100%/1.5 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  body {
+    --side: max(1.5rem, 5vw, 50vw - 46rem); --column: 28rem;
+    display: grid; grid-template: 1fr auto / minmax(0, 1fr); position: relative; min-height: 100vh; min-height: 100dvh; overflow-x: clip;
+    padding: 0 max(var(--side), env(safe-area-inset-right)) 0 max(var(--side), env(safe-area-inset-left));
+    background: linear-gradient(#1d1428, #0a070f);
+  }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { color: #f0cc7f; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 0.4rem; }
+  p { text-wrap: balance; }
+  .low, footer, summary { color: #bcadc9; }
+
+  /* What changes is always under what's pressed, so that nothing moves from under the pointer. */
+  main { width: 100%; max-width: var(--column); padding: max(2rem, 50vh - 18.5rem) 0 2rem; }
+  .icon { display: block; width: 5.5rem; height: 5.5rem; border-radius: 22%; box-shadow: 0 0 0 1px #54426a; }
+  h1 { margin: 1rem 0 0.25rem; font: 3.5rem/1.1 title, Georgia, serif; }
+  h2, .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  fieldset { min-width: 0; padding: 0; border: 0; }
+  .systems { display: flex; flex-wrap: wrap; column-gap: 1.4rem; margin: 1.75rem 0 1.5rem; }
+  label { display: inline-flex; align-items: center; min-height: 2.75rem; color: #bcadc9; cursor: pointer; }
+  label:hover { color: #f3e6cb; }
+  label span { padding: 0.2rem 0; border-bottom: 2px solid transparent; }
+  label:has(:checked) { color: #f3e6cb; }
+  label:has(:checked) span { border-color: #e3b962; }
+  label:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; border-radius: 0.4rem; }
+  label input { position: absolute; opacity: 0; pointer-events: none; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .get {
+    display: inline-flex; flex-direction: column; justify-content: center; min-height: 3.5rem; padding: 0.4rem 1.6rem; border: 1px solid #54426a; border-radius: 1rem;
+    color: #f3e6cb; background: #1c1427; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color 0.15s, border-color 0.15s;
+  }
+  .get:hover { color: #f3e6cb; background: #2a1f39; border-color: #8a6fa8; }
+  .get small { color: #bcadc9; font-size: 0.8rem; font-weight: 400; }
+  .get.main { border-color: transparent; background: #e3b962; color: #1a1208; }
+  .get.main:hover { background: #f0cc7f; }
+  .get.main small { color: #1a1208; }
+  .get:active { transform: translateY(1px); }
+  .linux .get { flex: 1; padding: 0.4rem 1rem; }
+  .about { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.4rem; min-height: 2.75rem; margin-top: 0.4rem; font-size: 0.95rem; }
+  .here .about { display: block; padding-top: 0.6rem; }
+  .here + .about { margin-top: 0; min-height: 0; }
+  .cpus { display: flex; gap: 1rem; }
+
+  summary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; width: 0.45rem; height: 0.45rem; border: solid; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+  [open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  summary:hover { color: #f3e6cb; }
+  ol { padding-left: 1.3rem; }
+  li { margin: 0.35rem 0; padding-left: 0.2rem; }
+  li::marker { color: #e3b962; }
+  b { font-weight: 600; color: #fff; }
+  details p { margin-top: 0.6rem; font-size: 0.95rem; }
+  dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem 1rem; align-items: baseline; }
+  dd { overflow-wrap: anywhere; }
+  code { font: 0.85rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+
+  .scan { align-items: center; gap: 1.5rem; }
+  .code { flex: none; display: block; width: min(9rem, 100%); aspect-ratio: 1; border-radius: 0.8rem; background: #f3e6cb; fill: #1d1428; }
+  /* The code is for whoever isn't on the phone already, and there's one if there's a script. */
+  .scan, .scans .here { display: none; }
+  .scans .scan { display: flex; }
+  .scans .here + .about { margin-top: 0.75rem; }
+  .share { width: 1.1em; height: 1.1em; vertical-align: -0.15em; fill: none; stroke: #e3b962; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .share[role] { stroke-width: 4; }
+
+  footer { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.75rem; padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); font-size: 0.875rem; }
+  footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  footer p a { display: inline; }
+
+  /* The app itself, where there's room beside. */
+  .seen { display: none; }
+  @media (min-width: 64rem) and (min-height: 30rem) {
+    .seen { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; position: absolute; inset: 1.5rem var(--side) 3rem calc(var(--side) + var(--column) + 3rem); }
+    .seen::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--side)); background: radial-gradient(closest-side, #c2591b3d, transparent); }
+    .seen > * { grid-area: 1 / 1; position: relative; transition: opacity 0.25s, visibility 0.25s; }
+    .window { width: min(100%, 160vh - 14rem); border-radius: 0.7rem; overflow: hidden; background: #1d1428; box-shadow: 0 0 0 1px #54426a, 0 2rem 4rem #0009; }
+    .window img { display: block; width: 100%; height: auto; }
+    .bar { display: flex; align-items: center; gap: 0.5rem; height: 1.9rem; padding: 0 0.75rem; }
+    .bar i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #54426a; }
+    .phone { width: auto; height: min(100%, 44rem); border: 0.5rem solid #0a070f; border-radius: 2.6rem; box-shadow: 0 0 0 1px #54426a, 0 2rem 4rem #0009; }
+    .phone { opacity: 0; visibility: hidden; }
+    body:has(#on-iphone:checked, #on-android:checked) .phone { opacity: 1; visibility: visible; }
+    body:has(#on-iphone:checked, #on-android:checked) .window { opacity: 0; visibility: hidden; }
+    body:has(#on-windows:checked) .bar { flex-direction: row-reverse; }
+    body:has(#on-windows:checked) .bar i { width: 0.65rem; height: 0.65rem; margin-left: 0.8rem; border-radius: 0; background: none; border: 1px solid #bcadc9; }
+    body:has(#on-windows:checked) .bar i:first-child { border: 0; background: linear-gradient(45deg, transparent 46%, #bcadc9 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #bcadc9 46% 54%, transparent 54%); }
+    body:has(#on-windows:checked) .bar i:last-child { height: 0; border-width: 1px 0 0; }
+    body:has(#on-linux:checked) .bar { flex-direction: row-reverse; }
+    body:has(#on-linux:checked) .bar i:not(:first-child) { display: none; }
+  }
+
+  /* On a tablet it's under it all. */
+  @media (min-width: 30.01rem) and (max-width: 63.99rem) and (min-height: 58rem) {
+    main { padding: 2rem 0 0; }
+    body { grid-template-rows: auto 1fr auto; }
+    .seen { display: grid; place-items: center start; min-width: 0; padding: 1.25rem 0; }
+    .window { width: min(100%, 160vh - 61rem); border-radius: 0.7rem; overflow: hidden; background: #1d1428; box-shadow: 0 0 0 1px #54426a; }
+    .window img { display: block; width: 100%; height: auto; }
+    .bar, .phone { display: none; }
+  }
+
+  /* One system at a time. A browser that can't has them all, one under the other. */
+  section { margin-bottom: 1.5rem; }
+  @supports selector(:has(a)) {
+    section { display: none; margin: 0; }
+    body:has(#on-mac:checked) .mac, body:has(#on-windows:checked) .windows, body:has(#on-linux:checked) .linux,
+    body:has(#on-iphone:checked) .iphone, body:has(#on-android:checked) .android { display: block; }
+    .linux:has(#x86_64:checked) [data-cpu="aarch64"], .linux:has(#aarch64:checked) [data-cpu="x86_64"] { display: none; }
+  }
+  @media (max-width: 30rem) {
+    h1 { font-size: min(3rem, 15vw); }
+    main { padding-top: max(1.5rem, env(safe-area-inset-top)); }
+    .icon { width: 4.5rem; height: 4.5rem; }
+    .systems { justify-content: space-between; margin: 1rem 0; column-gap: 0.75rem; }
+    section:not(.linux) .get { flex: 1 1 100%; text-align: center; }
+    .scan { flex-wrap: wrap; }
+  }
+  /* On a tall phone it looks out from under what's to be read, as much of it as there's room for. */
+  @media (max-width: 30rem) and (min-height: 46.01rem) {
+    body { grid-template-rows: auto minmax(0, 1fr) auto; }
+    main { padding-bottom: 1rem; }
+    .seen { display: block; min-height: 0; height: 0; min-height: 100%; overflow: hidden; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+    .window { display: none; }
+    .phone { display: block; width: 76%; height: auto; margin: 0.5rem auto 0; border: 0.4rem solid #0a070f; border-radius: 2.2rem; box-shadow: 0 0 0 1px #54426a; }
+  }
+  /* Where it's short, the name goes beside the icon. */
+  @media (max-height: 46rem) {
+    main { padding-top: max(1.5rem, 50vh - 18rem); padding-bottom: 1rem; }
+    .icon { float: left; margin-right: 1.1rem; }
+    h1 { margin-top: 0; }
+    h1 + p { display: flow-root; }
+    .systems { clear: both; margin: 0; padding: 1rem 0; }
+  }
+  @media (max-height: 30rem) {
+    main { padding: 0.75rem 0 0; }
+    .systems { padding: 0.25rem 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (forced-colors: active) { .get.main { border: 2px solid; } label:has(:checked) span { border-color: Highlight; } }
+  @media (prefers-contrast: more) { .low, footer, summary, label { color: #f3e6cb; } .get { border-color: #f3e6cb; } }
 </style>
-<header>
-  <a class="back" href="../">Back to Grimoire on the web</a>
-  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJza3kiIGN4PSI1MTIiIGN5PSI0MDAiIHI9Ijc2MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTIzNTAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiMyNDE0MzMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGQwODE1Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJtb29uIiBjeD0iNDQwIiBjeT0iMzAwIiByPSI0MzAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTI0NzNjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNiMDFkMjgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQwYzFjIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJmYWNlIiBjeD0iNTEyIiBjeT0iNTEwIiByPSIxMzAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmMWM2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjciIHN0b3AtY29sb3I9IiNlYWM5ODgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzA5MTRhIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzdG9uZSIgeDE9IjM0MiIgeDI9IjY4MiIgeTE9IjAiIHkyPSIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJiMWEzYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4zIiBzdG9wLWNvbG9yPSIjMTUwYzIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBiMDYxMiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMjQiIGhlaWdodD0iMTAyNCIgZmlsbD0idXJsKCNza3kpIi8+CiAgPGNpcmNsZSBjeD0iNTEyIiBjeT0iNDMwIiByPSIzNTIiIGZpbGw9IiNjMzIyMmMiIG9wYWNpdHk9Ii4xNiIvPgogIDxjaXJjbGUgY3g9IjUxMiIgY3k9IjQzMCIgcj0iMzEyIiBmaWxsPSJ1cmwoI21vb24pIi8+CiAgPGcgZmlsbD0iIzdhMGYxZiIgb3BhY2l0eT0iLjM4Ij4KICAgIDxjaXJjbGUgY3g9IjMxOCIgY3k9IjM4MCIgcj0iNDYiLz48Y2lyY2xlIGN4PSIzNjAiIGN5PSI1NjAiIHI9IjMwIi8+PGNpcmNsZSBjeD0iNjkwIiBjeT0iMjkwIiByPSIzOCIvPgogICAgPGNpcmNsZSBjeD0iNzM2IiBjeT0iNDgwIiByPSI1NCIvPjxjaXJjbGUgY3g9IjQwNSIgY3k9IjIzNiIgcj0iMjQiLz4KICA8L2c+CiAgPCEtLSBUaGUgdG93ZXIgLS0+CiAgPGcgZmlsbD0idXJsKCNzdG9uZSkiPgogICAgPHBhdGggZD0iTTUxMiA0NCBMNTI1IDE0MCBMNjIyIDM1MiBINDAyIEw0OTkgMTQwIFoiLz4KICAgIDxwYXRoIGQ9Ik0zNjIgMzkyIFYyOTAgTDM3NiAyMTQgTDM5MCAyOTAgVjM5MiBaIE02MzQgMzkyIFYyOTAgTDY0OCAyMTQgTDY2MiAyOTAgVjM5MiBaIi8+CiAgICA8cGF0aCBkPSJNMzUwIDM0NiBINjc0IFYzODIgSDY1OCBWNjQ2IEg2ODAgVjY4MiBINjYyIEw2ODIgMTAyNCBIMzQyIEwzNjIgNjgyIEgzNDQgVjY0NiBIMzY2IFYzODIgSDM1MCBaIi8+CiAgPC9nPgogIDwhLS0gVGhlIHRvd24gYXQgaXRzIGZvb3QgLS0+CiAgPGcgZmlsbD0iIzEyMGExYyI+CiAgICA8cGF0aCBkPSJNMCAxMDI0IFY4NDIgTDY0IDc3NCBMMTI4IDg0MiBWODA2IEgxNTAgVjc2MCBIMTc0IFY4MDYgTDIzNiA3NDQgTDMxMCA4MjIgVjc5MCBMMzUyIDczNiBMNDAwIDgwMCBWMTAyNCBaIi8+CiAgICA8cGF0aCBkPSJNMTAyNCAxMDI0IFY4MjYgTDk1MCA3NTIgTDg4NCA4MjIgVjc3OCBIODYyIFY4MzggTDgwNiA3ODAgTDc0MiA4NDYgVjc3MiBMNzAwIDcwMCBMNjU4IDc3MiBWMTAyNCBaIi8+CiAgPC9nPgogIDwhLS0gVGhlIGNsb2NrLCBhIGZldyBtaW51dGVzIHRvIG1pZG5pZ2h0IC0tPgogIDxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMCIgcj0iMTMyIiBmaWxsPSIjMGIwNjEyIi8+CiAgPGNpcmNsZSBjeD0iNTEyIiBjeT0iNTEwIiByPSIxMjQiIGZpbGw9IiNhMzE4MmEiLz4KICA8Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTAiIHI9IjExNCIgZmlsbD0idXJsKCNmYWNlKSIvPgogIDxnIHN0cm9rZT0iIzJhMTQyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj4KICAgIDxwYXRoIGQ9Ik01MTIgNDEyIFY0MzIgTTUxMiA1ODggVjYwOCBNNDE0IDUxMCBINDM0IE01OTAgNTEwIEg2MTAiIHN0cm9rZS13aWR0aD0iMTIiLz4KICAgIDxwYXRoIGQ9Ik01MTIgNTEwIEw0NzQgNDU2IiBzdHJva2Utd2lkdGg9IjIwIi8+CiAgICA8cGF0aCBkPSJNNTEyIDUxMCBMNDk0IDQyNCIgc3Ryb2tlLXdpZHRoPSIxMiIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTAiIHI9IjE1IiBmaWxsPSIjYTMxODJhIi8+CiAgPCEtLSBMaXQgd2luZG93cyAtLT4KICA8ZyBmaWxsPSIjZWFjMDdhIj4KICAgIDxwYXRoIGQ9Ik00OTAgODA2IFY3NDIgUTQ5MCA3MTIgNTEyIDY5NCBRNTM0IDcxMiA1MzQgNzQyIFY4MDYgWiIvPgogICAgPHBhdGggZD0iTTUwMCAzMTYgVjI3NiBRNTAwIDI2MCA1MTIgMjQ4IFE1MjQgMjYwIDUyNCAyNzYgVjMxNiBaIi8+CiAgICA8cGF0aCBkPSJNMjIyIDg0NiBWODE2IFEyMjIgODA2IDIzMiA3OTggUTI0MiA4MDYgMjQyIDgxNiBWODQ2IFogTTgwNiA4NzIgVjg0MiBRODA2IDgzMiA4MTYgODI0IFE4MjYgODMyIDgyNiA4NDIgVjg3MiBaIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik01MTIgNzAwIFY4MDYgTTQ5MCA3NTggSDUzNCIgc3Ryb2tlPSIjMGIwNjEyIiBzdHJva2Utd2lkdGg9IjciLz4KPC9zdmc+Cg==" alt="">
-  <h1>Get Grimoire</h1>
-  <p>For the storyteller of a game of Blood on the Clocktower, in person. It works with no network.</p>
-  <p class="low">Fan-made and free. It isn't official: The Pandemonium Institute neither made it nor stands behind it.</p>
-  <nav aria-label="Systems">
-    <ul>
-      <li><a href="#windows">Windows</a></li>
-      <li><a href="#mac">Mac</a></li>
-      <li><a href="#linux">Linux</a></li>
-      <li><a href="#iphone">iPhone and iPad</a></li>
-      <li><a href="#android">Android</a></li>
-    </ul>
-  </nav>
-</header>
 <main>
-  <p>Version 0.9.1. <strong>None of these is signed</strong>: no company has checked who made them, and your system will say so. Below is what it says and what to do. If you'd rather not, <a href="../">the one on the web</a> is the same app and installs nothing.</p>
+  <img class="icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJza3kiIGN4PSI1MTIiIGN5PSI0MDAiIHI9Ijc2MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTIzNTAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiMyNDE0MzMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGQwODE1Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJtb29uIiBjeD0iNDQwIiBjeT0iMzAwIiByPSI0MzAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTI0NzNjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNiMDFkMjgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQwYzFjIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJmYWNlIiBjeD0iNTEyIiBjeT0iNTEwIiByPSIxMzAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmMWM2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjciIHN0b3AtY29sb3I9IiNlYWM5ODgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzA5MTRhIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzdG9uZSIgeDE9IjM0MiIgeDI9IjY4MiIgeTE9IjAiIHkyPSIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJiMWEzYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4zIiBzdG9wLWNvbG9yPSIjMTUwYzIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBiMDYxMiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMjQiIGhlaWdodD0iMTAyNCIgZmlsbD0idXJsKCNza3kpIi8+CiAgPGNpcmNsZSBjeD0iNTEyIiBjeT0iNDMwIiByPSIzNTIiIGZpbGw9IiNjMzIyMmMiIG9wYWNpdHk9Ii4xNiIvPgogIDxjaXJjbGUgY3g9IjUxMiIgY3k9IjQzMCIgcj0iMzEyIiBmaWxsPSJ1cmwoI21vb24pIi8+CiAgPGcgZmlsbD0iIzdhMGYxZiIgb3BhY2l0eT0iLjM4Ij4KICAgIDxjaXJjbGUgY3g9IjMxOCIgY3k9IjM4MCIgcj0iNDYiLz48Y2lyY2xlIGN4PSIzNjAiIGN5PSI1NjAiIHI9IjMwIi8+PGNpcmNsZSBjeD0iNjkwIiBjeT0iMjkwIiByPSIzOCIvPgogICAgPGNpcmNsZSBjeD0iNzM2IiBjeT0iNDgwIiByPSI1NCIvPjxjaXJjbGUgY3g9IjQwNSIgY3k9IjIzNiIgcj0iMjQiLz4KICA8L2c+CiAgPCEtLSBUaGUgdG93ZXIgLS0+CiAgPGcgZmlsbD0idXJsKCNzdG9uZSkiPgogICAgPHBhdGggZD0iTTUxMiA0NCBMNTI1IDE0MCBMNjIyIDM1MiBINDAyIEw0OTkgMTQwIFoiLz4KICAgIDxwYXRoIGQ9Ik0zNjIgMzkyIFYyOTAgTDM3NiAyMTQgTDM5MCAyOTAgVjM5MiBaIE02MzQgMzkyIFYyOTAgTDY0OCAyMTQgTDY2MiAyOTAgVjM5MiBaIi8+CiAgICA8cGF0aCBkPSJNMzUwIDM0NiBINjc0IFYzODIgSDY1OCBWNjQ2IEg2ODAgVjY4MiBINjYyIEw2ODIgMTAyNCBIMzQyIEwzNjIgNjgyIEgzNDQgVjY0NiBIMzY2IFYzODIgSDM1MCBaIi8+CiAgPC9nPgogIDwhLS0gVGhlIHRvd24gYXQgaXRzIGZvb3QgLS0+CiAgPGcgZmlsbD0iIzEyMGExYyI+CiAgICA8cGF0aCBkPSJNMCAxMDI0IFY4NDIgTDY0IDc3NCBMMTI4IDg0MiBWODA2IEgxNTAgVjc2MCBIMTc0IFY4MDYgTDIzNiA3NDQgTDMxMCA4MjIgVjc5MCBMMzUyIDczNiBMNDAwIDgwMCBWMTAyNCBaIi8+CiAgICA8cGF0aCBkPSJNMTAyNCAxMDI0IFY4MjYgTDk1MCA3NTIgTDg4NCA4MjIgVjc3OCBIODYyIFY4MzggTDgwNiA3ODAgTDc0MiA4NDYgVjc3MiBMNzAwIDcwMCBMNjU4IDc3MiBWMTAyNCBaIi8+CiAgPC9nPgogIDwhLS0gVGhlIGNsb2NrLCBhIGZldyBtaW51dGVzIHRvIG1pZG5pZ2h0IC0tPgogIDxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMCIgcj0iMTMyIiBmaWxsPSIjMGIwNjEyIi8+CiAgPGNpcmNsZSBjeD0iNTEyIiBjeT0iNTEwIiByPSIxMjQiIGZpbGw9IiNhMzE4MmEiLz4KICA8Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTAiIHI9IjExNCIgZmlsbD0idXJsKCNmYWNlKSIvPgogIDxnIHN0cm9rZT0iIzJhMTQyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj4KICAgIDxwYXRoIGQ9Ik01MTIgNDEyIFY0MzIgTTUxMiA1ODggVjYwOCBNNDE0IDUxMCBINDM0IE01OTAgNTEwIEg2MTAiIHN0cm9rZS13aWR0aD0iMTIiLz4KICAgIDxwYXRoIGQ9Ik01MTIgNTEwIEw0NzQgNDU2IiBzdHJva2Utd2lkdGg9IjIwIi8+CiAgICA8cGF0aCBkPSJNNTEyIDUxMCBMNDk0IDQyNCIgc3Ryb2tlLXdpZHRoPSIxMiIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTAiIHI9IjE1IiBmaWxsPSIjYTMxODJhIi8+CiAgPCEtLSBMaXQgd2luZG93cyAtLT4KICA8ZyBmaWxsPSIjZWFjMDdhIj4KICAgIDxwYXRoIGQ9Ik00OTAgODA2IFY3NDIgUTQ5MCA3MTIgNTEyIDY5NCBRNTM0IDcxMiA1MzQgNzQyIFY4MDYgWiIvPgogICAgPHBhdGggZD0iTTUwMCAzMTYgVjI3NiBRNTAwIDI2MCA1MTIgMjQ4IFE1MjQgMjYwIDUyNCAyNzYgVjMxNiBaIi8+CiAgICA8cGF0aCBkPSJNMjIyIDg0NiBWODE2IFEyMjIgODA2IDIzMiA3OTggUTI0MiA4MDYgMjQyIDgxNiBWODQ2IFogTTgwNiA4NzIgVjg0MiBRODA2IDgzMiA4MTYgODI0IFE4MjYgODMyIDgyNiA4NDIgVjg3MiBaIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik01MTIgNzAwIFY4MDYgTTQ5MCA3NTggSDUzNCIgc3Ryb2tlPSIjMGIwNjEyIiBzdHJva2Utd2lkdGg9IjciLz4KPC9zdmc+Cg==" alt="">
+  <h1>Grimoire</h1>
+  <p>For running Blood on the Clocktower in person.</p>
+  <fieldset class="systems">
+    <legend class="said">Your system</legend>
+    <label><input type="radio" name="system" id="on-mac" checked><span>Mac</span></label>
+    <label><input type="radio" name="system" id="on-windows"><span>Windows</span></label>
+    <label><input type="radio" name="system" id="on-linux"><span>Linux</span></label>
+    <label><input type="radio" name="system" id="on-iphone"><span>iPhone</span></label>
+    <label><input type="radio" name="system" id="on-android"><span>Android</span></label>
+  </fieldset>
 
-  <section id="windows" aria-labelledby="windows-name">
-    <h2 id="windows-name">Windows</h2>
-    <p>Windows 10 and 11. The same file is for every PC, x86_64 or ARM.</p>
-    <ul class="files">
-      <li><a class="get" href="Grimoire-0.9.1-setup.exe" download>Download for Windows</a>
-        <p class="low">Grimoire-0.9.1-setup.exe, 7.1 MB, version 0.9.1</p>
-        <p class="low">SHA-256 <code>027fe35ca0b22bc9cc2fe94d1454d1a5d3caac791949b21245477d30e872cba7</code></p></li>
-    </ul>
-    <h3>To install it</h3>
-    <ol>
-      <li>Open what you downloaded. If the browser holds it back because few people download it, choose to keep it.</li>
-      <li>Windows says that it protected your PC, since it doesn't know who made this. Press <b>More info</b>, and then <b>Run anyway</b>.</li>
-      <li>Press <b>Install</b>. It's only for you, and asks for no administrator. Grimoire is then in the Start menu.</li>
-    </ol>
-    <p>If there's no "Run anyway", Smart App Control or whoever runs the PC doesn't allow it. Don't turn anything off for this: use the one on the web.</p>
-    <h3>To uninstall it</h3>
-    <p>Settings, Apps, Installed apps, Grimoire, Uninstall. It asks about your saved game, which stays unless you say otherwise.</p>
+  <section class="mac">
+    <h2>Mac</h2>
+    <div class="row"><a class="get main" href="Grimoire-0.9.1.dmg" download>Download for Mac</a><a class="get" href="../">Open in browser</a></div>
+    <p class="about low">0.9.1 · 10.5 MB · macOS 14 or later</p>
+    <details>
+      <summary>Opening it the first time</summary>
+      <ol>
+        <li>Drag it to Applications and open it. When macOS stops it, press <b>Done</b>.</li>
+        <li>In System Settings, <b>Privacy &amp; Security</b>, press <b>Open Anyway</b>.</li>
+      </ol>
+      <p class="low">It isn't signed, so Apple hasn't checked it. <a href="https://support.apple.com/en-us/102445" rel="noreferrer">What Apple says</a></p>
+    </details>
   </section>
 
-  <section id="mac" aria-labelledby="mac-name">
-    <h2 id="mac-name">Mac</h2>
-    <p>macOS 14 or later. The same file is for every Mac, with Apple's processor or Intel's.</p>
-    <ul class="files">
-      <li><a class="get" href="Grimoire-0.9.1.dmg" download>Download for Mac</a>
-        <p class="low">Grimoire-0.9.1.dmg, 10.5 MB, version 0.9.1</p>
-        <p class="low">SHA-256 <code>f0e0eb0b5af8942f9223224ff1182103c7ff6bdceabad8069bf8bec3a079fc25</code></p></li>
-    </ul>
-    <h3>To install it</h3>
-    <img class="window" src="window.png" width="1280" height="856" alt="The window that opens: Grimoire on the left, Applications on the right, and an arrow from one to the other.">
-    <ol>
-      <li>Open what you downloaded, and drag Grimoire to Applications. Then open it from there: macOS says that it can't check it. Press <b>Done</b>.</li>
-      <li>Within the hour, open <b>System Settings</b>, <b>Privacy &amp; Security</b>, and go down to Security. Beside Grimoire, press <b>Open Anyway</b>.</li>
-      <li>Say yes once more, with your password if it asks. From then on it opens like any other.</li>
-    </ol>
-    <p>This is also how bad software gets into Macs, so do it only if you trust where you got it, and <a href="#check">check the file</a> first. <a href="https://support.apple.com/en-us/102445" rel="noreferrer">Apple says more about it</a>. A company's or a school's Mac may not allow it: use the one on the web.</p>
-    <h3>To uninstall it</h3>
-    <p>Drag it from Applications to the Bin. Your saved game stays, in <code>~/Library/Application Support/Grimoire for Mac</code>.</p>
+  <section class="windows">
+    <h2>Windows</h2>
+    <div class="row"><a class="get main" href="Grimoire-0.9.1-setup.exe" download>Download for Windows</a><a class="get" href="../">Open in browser</a></div>
+    <p class="about low">0.9.1 · 7.1 MB · Windows 10 or 11</p>
+    <details>
+      <summary>Opening it the first time</summary>
+      <ol>
+        <li>Open what you downloaded. When Windows stops it, press <b>More info</b>, <b>Run anyway</b>.</li>
+        <li>Press <b>Install</b>.</li>
+      </ol>
+      <p class="low">It isn't signed, so Microsoft doesn't know it.</p>
+    </details>
   </section>
 
-  <section id="linux" aria-labelledby="linux-name">
-    <h2 id="linux-name">Linux</h2>
-    <p>Nearly every PC is x86_64. A Raspberry Pi or another with ARM is aarch64. <code>uname -m</code> says which. The commands are for the folder it was downloaded to.</p>
-    <h3>Debian, Ubuntu, Mint</h3>
-    <ul class="files">
-      <li data-cpu="x86_64"><a class="get" href="grimoire_0.9.1-1_amd64.deb" download>Download the .deb for x86_64</a>
-        <p class="low">grimoire_0.9.1-1_amd64.deb, 3.7 MB, version 0.9.1</p>
-        <p class="low">SHA-256 <code>5ece62559737aae90f0682039bb9f94242e838c865d061ca1cb9e75525c1c9c8</code></p></li>
-      <li data-cpu="aarch64"><a class="get" href="grimoire_0.9.1-1_arm64.deb" download>Download the .deb for ARM</a>
-        <p class="low">grimoire_0.9.1-1_arm64.deb, 3.6 MB, version 0.9.1</p>
-        <p class="low">SHA-256 <code>a8fcd63559e1be260f32fd4f2616fb24de6a14b2fc0b9c4ba59c7489db77e04b</code></p></li>
-    </ul>
-    <pre tabindex="0" role="region" aria-label="Commands for Debian, Ubuntu and Mint"><code>cd ~/Downloads
-sudo apt install ./grimoire_0.9.1-1_*.deb</code></pre>
-    <p>To uninstall it: <code>sudo apt remove grimoire</code></p>
-    <h3>Fedora</h3>
-    <ul class="files">
-      <li data-cpu="x86_64"><a class="get" href="grimoire-0.9.1-1.x86_64.rpm" download>Download the .rpm for x86_64</a>
-        <p class="low">grimoire-0.9.1-1.x86_64.rpm, 3.7 MB, version 0.9.1</p>
-        <p class="low">SHA-256 <code>e20ae56ae24c1d888beb54314bffe135882beb6b74b62413422685145e1c4478</code></p></li>
-      <li data-cpu="aarch64"><a class="get" href="grimoire-0.9.1-1.aarch64.rpm" download>Download the .rpm for ARM</a>
-        <p class="low">grimoire-0.9.1-1.aarch64.rpm, 3.6 MB, version 0.9.1</p>
-        <p class="low">SHA-256 <code>155841242586d9027edf6663f3224742a2941519c4f11cbf8d58ff640ad64ecd</code></p></li>
-    </ul>
-    <pre tabindex="0" role="region" aria-label="Commands for Fedora"><code>cd ~/Downloads
-sudo dnf install ./grimoire-0.9.1-1.*.rpm</code></pre>
-    <p>It may warn that a signature wasn't checked: there's none.</p>
-    <p>To uninstall it: <code>sudo dnf remove grimoire</code></p>
-    <h3>Any other Linux</h3>
-    <ul class="files">
-      <li data-cpu="x86_64"><a class="get" href="grimoire-0.9.1-linux-x86_64.tar.gz" download>Download the .tar.gz for x86_64</a>
-        <p class="low">grimoire-0.9.1-linux-x86_64.tar.gz, 4.2 MB, version 0.9.1</p>
-        <p class="low">SHA-256 <code>c4e9e7085f0bf6bb9ae674cc32d41a94497e1adc1797446e204c18908c76be46</code></p></li>
-      <li data-cpu="aarch64"><a class="get" href="grimoire-0.9.1-linux-aarch64.tar.gz" download>Download the .tar.gz for ARM</a>
-        <p class="low">grimoire-0.9.1-linux-aarch64.tar.gz, 4.1 MB, version 0.9.1</p>
-        <p class="low">SHA-256 <code>6ef632a051672356222f16e7cca4d09a17a640831964e391cce524a169c6aad2</code></p></li>
-    </ul>
-    <pre tabindex="0" role="region" aria-label="Commands for any other Linux"><code>cd ~/Downloads
-tar xf grimoire-0.9.1-linux-*.tar.gz
-cd grimoire-0.9.1-linux-*/
-./install.sh</code></pre>
-    <p>It's installed only for you, with no <code>sudo</code>.</p>
-    <p>To uninstall it: <code>~/.local/lib/grimoire/uninstall.sh</code></p>
-    <p>Linux asks nothing about who made it, so <a href="#check">check the file</a>. Uninstalling leaves your saved game in <code>~/.local/share/grimoire</code>.</p>
+  <section class="linux">
+    <h2>Linux</h2>
+    <div class="row" data-cpu="x86_64">
+      <a class="get" data-kind="deb" href="grimoire_0.9.1-1_amd64.deb" download><span><span class="said">Download </span>.deb</span> <small>Debian, Ubuntu<span class="said">, x86_64</span></small></a>
+      <a class="get" data-kind="rpm" href="grimoire-0.9.1-1.x86_64.rpm" download><span><span class="said">Download </span>.rpm</span> <small>Fedora<span class="said">, x86_64</span></small></a>
+      <a class="get" data-kind="tar" href="grimoire-0.9.1-linux-x86_64.tar.gz" download><span><span class="said">Download </span>.tar.gz</span> <small>Any other<span class="said">, x86_64</span></small></a>
+    </div>
+    <div class="row" data-cpu="aarch64">
+      <a class="get" data-kind="deb" href="grimoire_0.9.1-1_arm64.deb" download><span><span class="said">Download </span>.deb</span> <small>Debian, Ubuntu<span class="said">, ARM</span></small></a>
+      <a class="get" data-kind="rpm" href="grimoire-0.9.1-1.aarch64.rpm" download><span><span class="said">Download </span>.rpm</span> <small>Fedora<span class="said">, ARM</span></small></a>
+      <a class="get" data-kind="tar" href="grimoire-0.9.1-linux-aarch64.tar.gz" download><span><span class="said">Download </span>.tar.gz</span> <small>Any other<span class="said">, ARM</span></small></a>
+    </div>
+    <div class="about low">
+      <p>0.9.1 · 4.2 MB</p>
+      <fieldset class="cpus">
+        <legend class="said">Your processor</legend>
+        <label><input type="radio" name="cpu" id="x86_64" checked><span>x86_64</span></label>
+        <label><input type="radio" name="cpu" id="aarch64"><span>ARM</span></label>
+      </fieldset>
+      <a href="../">Open in browser</a>
+    </div>
+    <details>
+      <summary>Installing it</summary>
+      <dl>
+        <dt>.deb</dt><dd><code>sudo apt install ./grimoire_*.deb</code></dd>
+        <dt>.rpm</dt><dd><code>sudo dnf install ./grimoire-*.rpm</code></dd>
+        <dt>.tar.gz</dt><dd><code>tar xf grimoire-*.tar.gz<br>./grimoire-*/install.sh</code></dd>
+      </dl>
+    </details>
   </section>
 
-  <section id="iphone" aria-labelledby="iphone-name">
-    <h2 id="iphone-name">iPhone and iPad</h2>
-    <p>There's no installer. The one on the web can be on your home screen, where it fills the screen and works with no network.</p>
-    <ol>
-      <li>Open <a href="../">Grimoire on the web</a> in Safari.</li>
-      <li>Press <b>Share</b>, the square with an arrow. In newer ones it's behind the three dots.</li>
-      <li>Press <b>Add to Home Screen</b>, and then <b>Add</b>.</li>
-    </ol>
-    <p>It keeps its own game: one begun in Safari stays in Safari. Taking it off the home screen deletes its game.</p>
+  <section class="iphone">
+    <h2>iPhone and iPad</h2>
+    <div class="scan">
+      <svg class="code" role="img" aria-label="A code that opens Grimoire on your iPhone"></svg>
+      <ol>
+        <li>Scan this with your iPhone.</li>
+        <li>Press <svg class="share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg> <b>Share</b>.</li>
+        <li>Press <b>Add to Home Screen</b>.</li>
+      </ol>
+    </div>
+    <div class="here">
+      <div class="row"><a class="get main" href="../">Open Grimoire</a></div>
+      <p class="about">Then <svg class="share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>&nbsp;<b>Share</b>, <b>Add to Home Screen</b>.</p>
+    </div>
+    <p class="about low">It works with no network.</p>
   </section>
 
-  <section id="android" aria-labelledby="android-name">
-    <h2 id="android-name">Android</h2>
-    <p>There's no installer yet. The one on the web can be on your home screen, and works with no network.</p>
-    <ol>
-      <li>Open <a href="../">Grimoire on the web</a> in Chrome.</li>
-      <li>Press the three dots, and then <b>Add to Home screen</b>.</li>
-      <li>Press <b>Install</b>.</li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="game-name">
-    <h2 id="game-name">Your saved game</h2>
-    <ul>
-      <li>Each one keeps its own, on that device. The one you have on the web doesn't come with you.</li>
-      <li>None of them looks for new versions. When there's one it's here, and you install it over the old one.</li>
-      <li>Finish the game you're in before you do: a new version may not be able to read it.</li>
-    </ul>
-  </section>
-
-  <section id="check" aria-labelledby="check-name">
-    <h2 id="check-name">To check a file</h2>
-    <p>Its SHA-256 has to be the one that's written here beside it. This says what yours is:</p>
-    <ul>
-      <li>Windows, in PowerShell: <code>Get-FileHash Grimoire-0.9.1-setup.exe</code></li>
-      <li>Mac, in Terminal: <code>shasum -a 256 Grimoire-0.9.1.dmg</code></li>
-      <li>Linux: <code>sha256sum</code> and the file's name. Or, with <a href="SHA256SUMS" download>all the sums</a> beside it, <code>sha256sum -c --ignore-missing SHA256SUMS</code></li>
-    </ul>
-    <p>That tells you that it arrived whole. It can't tell you who made it, since the sums come from the same place.</p>
+  <section class="android">
+    <h2>Android</h2>
+    <div class="scan">
+      <svg class="code" role="img" aria-label="A code that opens Grimoire on your Android"></svg>
+      <ol>
+        <li>Scan this with your phone.</li>
+        <li>Press <svg class="share" viewBox="0 0 24 24" role="img" aria-label="the menu"><path d="M12 5v.01M12 12v.01M12 19v.01"/></svg>, <b>Add to Home screen</b>.</li>
+        <li>Press <b>Install</b>.</li>
+      </ol>
+    </div>
+    <div class="here">
+      <div class="row"><a class="get main" href="../">Open Grimoire</a></div>
+      <p class="about">Then <svg class="share" viewBox="0 0 24 24" role="img" aria-label="the menu"><path d="M12 5v.01M12 12v.01M12 19v.01"/></svg>, <b>Add to Home screen</b>, <b>Install</b>.</p>
+    </div>
+    <p class="about low">It works with no network.</p>
   </section>
 </main>
+<div class="seen" aria-hidden="true">
+  <div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="desk.webp" width="2000" height="1250" alt=""></div>
+  <img class="phone" src="phone.webp" width="720" height="1565" alt="">
+</div>
 <footer>
-  <p class="low">Fan-made, not by The Pandemonium Institute, whose characters, words and art these are. Free, and not sold by anybody. <a href="https://bloodontheclocktower.com/" rel="noreferrer">The real game is here</a>.</p>
+  <a href="SHA256SUMS" download>Checksums</a>
+  <p>Fan-made and free, not by The Pandemonium Institute. <a href="https://bloodontheclocktower.com/" rel="noreferrer">The real game</a></p>
 </footer>
 <script>
 "use strict";
-// Theirs goes first, if the browser says what it is. With no script they're all there just the same.
-{
-  const { userAgent: agent, maxTouchPoints: fingers, userAgentData: more } = navigator;
-  const system = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && fingers > 1) ? "iphone"
-    : /Android/.test(agent) ? "android" : /Windows/.test(agent) ? "windows"
-    : /Macintosh/.test(agent) ? "mac" : /Linux/.test(agent) ? "linux" : "";
-  const tell = (text, kind) => Object.assign(document.createElement(kind), { className: "tag", textContent: text });
-  const section = document.getElementById(system);
-  if (section) {
-    section.classList.add("yours");
-    section.prepend(tell("It looks like this is yours", "p"));
-    document.querySelector("main > section").before(section);
-  }
-  // The files for their processor go first. Which Linux it is nobody says.
-  const put_first = arm => {
-    const cpu = arm ? "aarch64" : "x86_64";
-    for (const file of document.querySelectorAll(`#linux [data-cpu="${cpu}"]`)) {
-      file.parentNode.prepend(file);
-      file.querySelector("p").prepend(tell("It looks like yours. ", "span"));
-    }
+const $ = id => document.getElementById(id);
+const { userAgent: agent, maxTouchPoints: fingers, userAgentData: more } = navigator;
+// An iPad says that it's a Mac.
+const system = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && fingers > 1) ? "iphone"
+  : /Android/.test(agent) ? "android" : /Windows/.test(agent) ? "windows"
+  : /Macintosh/.test(agent) ? "mac" : /Linux|X11/.test(agent) ? "linux" : null;
+const asked = ["mac", "windows", "linux", "iphone", "android"].find(name => location.hash === "#" + name);
+if (asked ?? system) $("on-" + (asked ?? system)).checked = true;
+
+// Some browsers say which Linux it is. Most don't, and most of those have .deb.
+const kind = /Fedora|Red Hat|CentOS/i.test(agent) ? "rpm" : "deb";
+for (const row of document.querySelectorAll(".linux .row[data-cpu]")) {
+  (row.querySelector(`[data-kind="${kind}"]`) ?? row.querySelector(".get")).classList.add("main");
+}
+// Chrome says x86_64 of every Linux, unless it's asked.
+const is_arm = () => { if (system === "linux" && $("aarch64")) $("aarch64").checked = true; };
+if (/aarch64|arm64/.test(agent)) is_arm();
+more?.getHighEntropyValues?.(["architecture"]).then(it => { if (it.architecture === "arm") is_arm(); }).catch(() => {});
+
+// What comes after is said once it's of use.
+for (const link of document.querySelectorAll("a[download].get")) link.addEventListener("click", () => {
+  const next = link.closest("section").querySelector("details");
+  if (next) next.open = true;
+});
+
+/// The squares of a QR code of up to 106 letters: versions 1 to 5, with the least correction and in one
+/// block, always with the first mask.
+function squares(text) {
+  const bytes = [...new TextEncoder().encode(text)], version = [17, 32, 53, 78, 106].findIndex(most => bytes.length <= most) + 1;
+  if (version === 0) return [];
+  const data = [19, 34, 55, 80, 108][version - 1], extra = [7, 10, 15, 20, 26][version - 1], size = 17 + 4 * version;
+  const bits = "0100" + [bytes.length, ...bytes].map(b => b.toString(2).padStart(8, "0")).join("") + "0000";
+  const words = bits.match(/.{8}/g).map(b => parseInt(b, 2));
+  for (let i = 0; words.length < data; i++) words.push(i % 2 ? 17 : 236);
+  const power = [1], log = [];
+  for (let i = 1; i < 255; i++) power.push(power[i - 1] * 2 ^ (power[i - 1] > 127 ? 285 : 0));
+  power.forEach((value, i) => { log[value] = i; });
+  const times = (a, b) => a && b ? power[(log[a] + log[b]) % 255] : 0;
+  let by = [1];
+  for (let i = 0; i < extra; i++) by = [...by, 0].map((value, j) => value ^ (j ? times(by[j - 1], power[i]) : 0));
+  const rest = [...words, ...Array(extra).fill(0)];
+  for (let i = 0; i < data; i++) { const first = rest[i]; by.forEach((value, j) => { rest[i + j] ^= times(value, first); }); }
+  const all = [...words, ...rest.slice(data)];
+  const dark = Array.from({ length: size }, () => Array(size).fill(null));
+  const put = (x, y, on) => { if (dark[y]?.[x] !== undefined) dark[y][x] = !!on; };
+  const target = (x, y, reach, light) => {
+    for (let dy = -reach; dy <= reach; dy++) for (let dx = -reach; dx <= reach; dx++) put(x + dx, y + dy, !light.includes(Math.max(Math.abs(dx), Math.abs(dy))));
   };
-  const by_agent = () => { if (/aarch64|arm64|x86_64/.test(agent)) put_first(!/x86_64/.test(agent)); };
-  if (system === "linux") {
-    // Chrome says x86_64 of every Linux, unless it's asked.
-    if (!more?.getHighEntropyValues) by_agent();
-    else more.getHighEntropyValues(["architecture"]).then(it => {
-      if (it.architecture === "arm" || it.architecture === "x86") put_first(it.architecture === "arm"); else by_agent();
-    }).catch(by_agent);
+  for (let i = 8; i < size - 8; i++) { put(i, 6, i % 2 === 0); put(6, i, i % 2 === 0); }
+  for (const [x, y] of [[3, 3], [size - 4, 3], [3, size - 4]]) target(x, y, 4, [2, 4]);
+  if (version > 1) target(size - 7, size - 7, 2, [1]);
+  let left = 8;
+  for (let i = 0; i < 10; i++) left = left << 1 ^ (left >> 9) * 0x537;
+  const format = (8 << 10 | left) ^ 0x5412, bit = i => format >> i & 1;
+  for (let i = 0; i < 15; i++) {
+    if (i < 8) { put(8, i < 6 ? i : i + 1, bit(i)); put(size - 1 - i, 8, bit(i)); }
+    else { put(i === 8 ? 7 : 14 - i, 8, bit(i)); put(8, size - 15 + i, bit(i)); }
+  }
+  put(8, size - 8, true);
+  let at = 0;
+  for (let right = size - 1; right > 0; right -= 2) {
+    if (right === 6) right = 5;
+    const up = (right + 1 & 2) === 0;
+    for (let n = 0; n < size; n++) for (const x of [right, right - 1]) {
+      const y = up ? size - 1 - n : n;
+      if (dark[y][x] !== null) continue;
+      dark[y][x] = !!((all[at >> 3] ?? 0) >> 7 - (at & 7) & 1) !== ((x + y) % 2 === 0);
+      at++;
+    }
+  }
+  return dark;
+}
+// On a computer, the way to have it on a phone. On the phone there's the link.
+if (system !== "iphone" && system !== "android") {
+  const dark = squares(new URL("../", location).href);
+  if (dark.length > 0) for (const code of document.querySelectorAll(".code")) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", dark.flatMap((row, y) => row.map((on, x) => on ? `M${x} ${y}h1v1h-1z` : "")).join(""));
+    code.setAttribute("viewBox", `-3 -3 ${dark.length + 6} ${dark.length + 6}`);
+    code.setAttribute("shape-rendering", "crispEdges");
+    code.append(path);
+    document.body.classList.add("scans");
   }
 }
 </script>
