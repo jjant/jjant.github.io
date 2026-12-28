@@ -6,6 +6,8 @@
 "use strict";
 
 const others = ["manifest.webmanifest"];
+/// The players' sheets, by the number that each has inside the page.
+const sheets = ["trouble-brewing.pdf", "bad-moon-rising.pdf", "sects-and-violets.pdf"];
 const kept = caches.open("grimoire");
 /// How long there may be no answer at all, and how long until all of it is here, in ms. What comes
 /// later is for the next time.
@@ -171,6 +173,17 @@ async function beside(name, wait) {
   return await (await kept).match(name) ?? got ?? fetch(name);
 }
 
+/// A link that somebody was sent, or copied. It's the server's while that answers, and else the one inside
+/// the page that's kept: nothing more is, for it.
+async function sheet(n, request) {
+  const asked = fetch(request), got = await Promise.race([asked.catch(() => null), later(first_ms)]);
+  // Whoever answers for a network may say anything.
+  if (got?.ok && /pdf/.test(got.headers.get("content-type"))) return got;
+  const inside = new RegExp(`<script id="sheet-${n}"[^>]*>([^<]*)<`).exec(await text_of("current"))?.[1];
+  if (!inside) return asked;
+  return new Response(Uint8Array.from(atob(inside), c => c.charCodeAt(0)), { headers: { "content-type": "application/pdf" } });
+}
+
 /// With a page kept already, whatever it is, there's nothing to wait for: this worker is in use at
 /// once, and the next load is the newest.
 async function begin() {
@@ -196,7 +209,9 @@ onfetch = event => {
   if (request.method !== "GET" || !at.startsWith(registration.scope)) return;
   const name = at.slice(registration.scope.length), wait = what => event.waitUntil(what);
   if (others.includes(name)) return event.respondWith(beside(name, wait));
-  if (request.mode !== "navigate" || (name !== "" && name !== "index.html")) return;
+  if (request.mode !== "navigate") return;
+  if (sheets.includes(name)) return event.respondWith(sheet(sheets.indexOf(name), request));
+  if (name !== "" && name !== "index.html") return;
   // The television's window is told of the game by the page that opened it, so it's of the same version.
   if (hash === "#tv") return event.respondWith(text_of("current").then(text => text ? page_of(text) : fetch(request)));
   event.respondWith(answer(request, wait));
