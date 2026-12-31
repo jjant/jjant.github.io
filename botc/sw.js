@@ -63,7 +63,7 @@ function opens(text, game) {
     // One that ends before that has no game in it.
     return there.length * 2 < says[2].length || Array.from(there, b => b.toString(16).padStart(2, "0")).join("") === says[2];
   }
-  const mark = /GUI\d/.exec(String.fromCharCode(...game.subarray(0, 4_000)))?.[0];
+  const mark = /GUI[\dA-Z]/.exec(String.fromCharCode(...game.subarray(0, 4_000)))?.[0];
   const program = /<script id="app-wasm"[^>]*>([^<]*)</.exec(text)?.[1];
   return !mark || !program || atob(program).includes(mark);
 }
